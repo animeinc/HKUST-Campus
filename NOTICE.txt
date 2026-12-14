@@ -1,0 +1,16 @@
+清水湾校园漫游  /  Clear Water Bay Campus Project
+© 2026 @animeinc · CWB-049 · https://github.com/animeinc
+本版原创部分（模型、场景编排、交互和代码）按知识共享 署名-非商业性使用-相同方式共享 4.0 国际许可（CC BY-NC-SA 4.0）发布，全文见 LICENSE.txt，https://creativecommons.org/licenses/by-nc-sa/4.0/ 。作者保留全部版权，商业用途请另行取得作者书面授权。
+本项目为独立、非官方重建。第三方资料不包含在作者的授权中。校方品牌手册可访问并不代表已取得游戏或素材再分发许可。未核实相应权限的内容须在对外发布前取得许可或移除。
+
+第三方资料及开源软件按各自条款使用。以上声明不限制相应权利人的权利或其已授予的许可。
+• 地形及楼宇数据来源为香港特别行政区政府地政总署及 CSDI Portal，原数据知识产权归政府及相关机构所有。© 香港特别行政区政府地政总署。3D Visualisation Map (Individualised Models). 本作品对原资料做了简化、重新着色和补绘，未经政府认可，数据不保证完整准确。
+  https://www.landsd.gov.hk/en/survey-mapping/mapping/3d-mapping.html
+  https://portal.csdi.gov.hk/csdi-webpage/doc/TNC?lang=en
+• OpenStreetMap 数据 © OpenStreetMap contributors，Open Database License (ODbL) 1.0。
+  https://www.openstreetmap.org/copyright
+• 香港科技大学名称、校徽、红鸟日晷等权属归原权利人。红鸟主体使用校方品牌手册提供的三维资源。
+  https://brand.hkust.edu.hk/sites/default/files/bm_folder/HKUST_Brand_guideline.pdf
+• 离岸高程 https://registry.opendata.aws/copernicus-dem/
+  produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+• Three.js 及 three-mesh-bvh 的 MIT 许可分别见 THREE-LICENSE.txt 和 BVH-LICENSE.txt。

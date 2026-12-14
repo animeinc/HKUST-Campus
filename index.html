@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><title>清水湾 0.49 · 香港科技大学 | HKUST</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d2533;color:#fff;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;overflow:hidden}canvas{display:block;touch-action:none;outline:none;cursor:grab}canvas:active{cursor:grabbing}
+#shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#0316228c,transparent 20%,transparent 79%,#03162290)}
+header{position:fixed;top:26px;left:32px;display:flex;align-items:center;gap:14px;text-shadow:0 2px 10px #102333a6;pointer-events:none}header b{letter-spacing:.1em;color:#a6f7e8;font:600 11px ui-monospace,monospace}h1{font-size:24px;font-weight:580;letter-spacing:.08em;margin:5px 0 0}#mark{width:4px;height:46px;background:#85e8d8;border-radius:4px}
+.glass,dialog{background:#0b2030cf;backdrop-filter:blur(18px);border:1px solid #d9ffff38;box-shadow:0 6px 28px #041d2e30;color:white}
+nav{position:fixed;bottom:38px;left:50%;transform:translateX(-50%);padding:6px;border-radius:18px;display:flex;gap:3px;max-width:96%;overflow:auto;scrollbar-width:none}
+button{font:inherit;font-weight:540;color:inherit;white-space:nowrap;background:none;border:0;cursor:pointer;border-radius:12px;padding:12px 16px;transition:.2s}button:hover{background:#ffffff22}button.on{background:#bcf7ed;color:#0e3c42}button:focus-visible{outline:2px solid #add}
+#tools{position:fixed;top:26px;right:28px;display:flex;gap:5px;padding:5px;border-radius:15px}#tools button{padding:9px 12px}#help{font:600 16px Georgia}
+#data{position:fixed;left:32px;bottom:52px;font:500 12px ui-monospace,monospace;letter-spacing:.06em;text-shadow:0 1px 6px #000}footer{position:fixed;right:18px;bottom:9px;font-size:10px;opacity:.84;text-shadow:0 1px 4px #000}a{color:inherit}
+#load{position:fixed;inset:0;display:grid;place-content:center;background:linear-gradient(140deg,#16495b,#081d30);text-align:center;transition:opacity .45s}#load h2{font-size:27px;letter-spacing:.15em;font-weight:500}#load div{font:500 12px ui-monospace,monospace;color:#acffef;letter-spacing:.08em}progress{width:260px;height:5px;margin:18px auto;accent-color:#80e1d1}
+dialog{max-width:min(430px,90%);border-radius:22px;padding:24px 30px;line-height:1.8}dialog::backdrop{background:#10293b66}dialog h2{margin-top:0;font-size:20px}dialog p{color:#c1d5df}dialog button{width:100%;margin-top:6px}kbd{color:#caf7ef}
+@media(max-width:1100px){#data{bottom:110px;left:3%}nav{bottom:30px}button{padding:10px 13px}}@media(max-width:650px){header{top:18px;left:16px}h1{font-size:18px}#tools{top:78px;left:15px;right:auto;flex-direction:row;font-size:12px;padding:2px}nav{width:96%;bottom:30px;justify-content:space-between;padding:4px;gap:0}nav button{padding:10px 6px;font-size:12px}#tools button{padding:7px 10px}footer{font-size:9px}#data{bottom:95px}header b{font-size:10px}}
+.clean header,.clean nav,.clean footer,.clean #data,.clean #tools button:not(#expand){display:none}#stride{position:fixed;left:5vw;bottom:132px;border-radius:15px;touch-action:none}#stride button{touch-action:none;font-size:19px;padding:10px 14px}#tools{max-width:95%;overflow:auto} @media(max-width:560px){#tools button{padding:7px 8px}} @media(max-width:765px){nav{display:grid;grid-template-columns:repeat(4,1fr)}nav button{padding:6px 2px}#data{bottom:166px}#stride{bottom:185px}} @media(min-width:766px) and (max-width:1399px){nav{display:grid;grid-template-columns:repeat(8,1fr)}#data{bottom:130px}} @media(max-width:475px){footer{font-size:8px;right:6px}nav button{padding:5px 1px}#data{bottom:155px}}nav{display:grid;grid-template-columns:repeat(14,1fr);gap:2px;bottom:30px}nav button{padding:8px 9px}#data{bottom:121px}
+@media(max-width:1050px){nav button{padding:7px 5px}}@media(max-width:861px){nav{display:grid;grid-template-columns:repeat(7,1fr);width:96%}nav button{padding:6px 2px;font-size:12px}#stride{bottom:186px}#data{bottom:164px}}
+@media(max-height:510px){nav{display:flex;width:96%}#stride{bottom:88px}#data{bottom:76px}#tools{top:12px;right:10px;left:auto}header{top:12px;left:11px}header b{display:none}}
+nav{display:block;width:max-content;max-width:96%;padding:5px 8px;bottom:28px}
+#groups,#nav{display:flex;justify-content:center;gap:3px}
+#groups{border-bottom:1px solid #ffffff26;margin-bottom:3px;padding-bottom:3px}
+#groups button{opacity:.74;font-size:13px;padding:7px 15px;border-radius:10px}
+#groups button.chosen{opacity:1;color:#a2f4e4;background:#70ded41f}
+#nav button{font-size:13px;padding:9px 14px}
+#stride{bottom:145px}#data{bottom:125px}
+@media(max-width:725px){nav{width:96%}#groups,#nav{gap:1px}#groups button,#nav button{font-size:12px;padding:8px 7px;flex:1}#nav{flex-wrap:wrap}#data{bottom:125px}#stride{bottom:150px}}
+@media(max-width:475px){#nav button{min-width:19%;padding:7px 2px}#groups button{padding:7px 3px}#data{bottom:146px}#stride{bottom:169px}}
+@media(max-height:500px){nav{bottom:19px;padding:2px}#groups button,#nav button{padding:4px 9px}#data{bottom:86px}#stride{bottom:95px}}
+#tools,#groups{white-space:nowrap}
+@media(max-width:800px){#groups button{padding:6px 4px}#tools button{padding:7px 6px}}
+@media(max-width:475px){#groups{display:grid;grid-template-columns:repeat(5,1fr)}#tools{max-width:98%;flex-wrap:wrap;justify-content:center}#tools button{font-size:12px;padding:7px 4px}#stride{bottom:201px}#data{bottom:178px}}
+#groups{overflow-x:auto;justify-content:safe center}
+#groups button{flex-shrink:0}
+@media(max-width:725px){#groups{display:flex}#groups button{padding:6px 7px;flex:0 0 auto}#nav{flex-wrap:wrap}}
+@media(max-width:475px){#groups button{padding:7px 6px}#stride{bottom:168px}#data{bottom:148px}}
+@media(max-height:520px) and (max-width:850px){
+ header{left:12px;top:6px;max-width:96%}h1{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #mark{height:19px}#tools{top:33px;left:10px;right:auto;padding:2px 4px;gap:1px}#tools button{font-size:11px;padding:5px 7px}
+ nav{bottom:8px}#groups button,#nav button{font-size:11px;padding:5px 6px}#data,footer{display:none}#stride{bottom:84px}
+}
+.pedestrian nav,.pedestrian footer{display:none}
+.pedestrian #stride{bottom:14px}.pedestrian #data{bottom:65px}
+.pedestrian:has(#shawwalk.on,#path.on) #stride{display:none}
+.pedestrian:has(#shawwalk.on,#path.on) #data{bottom:14px}
+@media(max-width:1070px){#tools{max-width:96vw;flex-wrap:wrap;justify-content:center;top:75px;right:2vw}#tools button{font-size:12px;padding:7px 6px}}@media(max-height:510px){#tools{top:6px}}
+#nav{justify-content:safe center;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#669a9b55 transparent}
+@media(min-width:726px){#nav button{flex-shrink:0}}
+#credit{position:fixed;right:1.4vw;bottom:19%;font:11px system-ui;color:#fff9;pointer-events:none;text-shadow:0 1px 3px #132932;letter-spacing:.06em}</style>
+
+<body>
+<canvas id="view" tabindex="0" aria-label="香港科技大学三维校园"></canvas><aside id="credit">© @animeinc　·　CWB　/　049</aside>
+<div id="shade"></div>
+<header><i id="mark"></i><div><b>HKUST　/　CLEAR WATER BAY　/　0.49</b><h1 id="place">清水湾主校区</h1></div></header>
+<section class="glass" id="tools"><button id="detail">大堂</button><button id="jet">观泉</button><button id="tour">导览</button><button id="shawwalk">走逸夫</button><button id="path">走西廊</button><button id="walk">步行</button><button id="spin">环绕</button><button id="lod" title="切换细节等级">LOD 自动</button><button id="time">日光</button><button id="expand">全屏</button><button id="help" title="操作说明">?</button></section>
+<div id="data"></div><div class="glass" hidden id="stride"><button data-key="a">←</button><button data-key="w">↑</button><button data-key="s">↓</button><button data-key="d">→</button></div>
+<nav class="glass" aria-label="校园导航"><div id="groups"></div><div id="nav" aria-label="地标"></div></nav>
+<footer><a href="./NOTICE.txt" target="_blank" rel="noopener">© 2026 @animeinc · 来源</a>　<a href="./LICENSE.txt" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>　·　© 香港特别行政区政府地政总署　·　HKUST　·　<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></footer>
+<dialog><h2>探索清水湾</h2>
+<p>拖动旋转，滚轮缩放，右键拖动平移。双击建筑或地面，飞近该处。触屏可用双指平移和缩放。点击导览会依次飞过校园地标，拖动可随时退出。</p>
+<p><kbd>W A S D</kbd> 水平飞行　<kbd>Q / E</kbd> 下降或上升<br><kbd>Shift</kbd> 加速　<kbd>1 – 9</kbd> 切换地标　<kbd>H</kbd> 回到全景</p>
+<p>「主楼内景」提供大堂中轴、电子导视、教学廊与下层梯井等近景。点「大堂」可查看临时纪念品店、地砖、梯口导向牌和东墙会徽。店面据多角度实拍估算，货架和电子屏内容为示意。选「乘梯」后进入步行可随踏级上楼。LOD 可在自动、原精度和流畅间切换，悬停查看渲染统计。</p><p>点「观泉」看天一泉，底部可切换落水特写和泉池全貌。水弧起落点按实拍和正射图定位，水量、弧高与流速为估算。</p><p>点「走逸夫」从大堂沿教学廊经 1F、2F 和郑裕彤楼抵达逸夫演艺中心花园前厅。郑楼南门至 A4 的花园弧道有露天段，按 2026 年 1 月实拍及地政资料近似，其他室内接法待核。按 WASD 或拖动即可接管。</p><p>点「走西廊」可从大堂沿扶梯经 LG5 走到宿舍门外，宿舍内部不开放，拖动画面或按 WASD 可接管。下层的交叉扶梯依据多角度实拍建造，平台位置、标高和运行方向为估算。图书馆、教室、实验室及宿舍仅保留公共区域可见的外观。选择主楼、西廊、东廊或红鸟广场的机位后点击步行，拖动画面环顾，按 WASD 或屏幕箭头走动。在「下行」或「上行」机位点步行后，按住 W 可沿扶梯跨层。</p><p>2026 年 12 月 · v0.49 几何场景。地形、楼宇轮廓取自香港地政总署，红鸟主体来自港科大。部分窗组按立面影像推算。道路、新楼、树木和水面含模拟细节。场景无图片贴图。空中和步行视角启用建筑网格碰撞。遇到遮挡时地标切换会直接到达。</p>
+<p>「主楼内景」的「双厅」和「双厅Ⅱ」对应命名实拍和旧全景，主楼内景新增工程学院走廊、灯树和南侧机位。逸夫可查看两片入口铺地和路缘。水上活动中心浮台在「泳池」。道路分组的「高研院路缘」可看弯道接缝，步行从对面石阶开始。「高研院」和「高研院Ⅱ」可分别步行体验台阶和上层步道。海拱分组的「出口」可直接步行至平台。离岸地形数据来自 <a href="https://registry.opendata.aws/copernicus-dem/">Copernicus DEM</a>。produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p><button class="on" id="done">返回校园</button></dialog>
+<div id="load"><div>HKUST　 /　 CLEAR WATER BAY</div><h2>香港科技大学</h2><progress max="100" value="0"></progress><div id="status">正在载入三维校园</div></div>
+<script type="module">
+import('./viewer.js').catch(err=>{
+ document.getElementById('status').textContent='模块载入失败 · '+err.message;
+ console.error(err);
+});
+</script></body></html>
